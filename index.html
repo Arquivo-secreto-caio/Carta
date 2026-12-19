@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>A Caçada às Cinco Chaves | Caio</title>
+<meta name="claude:search" content="Jogo infantil de cinco desafios de lógica e memória que abre um arquivo de cartas. Visual noturno com detalhes dourados.">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#101827;--panel:#1a2940;--panel2:#223550;--gold:#e3bd70;--cream:#f5ecd9;--muted:#b8c3d1;--green:#9bd4ad;--red:#e7a0a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#2b3b56 0,#101827 60%);color:#f8f5ed;font-family:Georgia,serif;min-height:100vh}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:760px;margin:auto;padding:18px 15px 40px}.top{display:flex;justify-content:space-between;align-items:center;font:11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.logo{color:var(--gold)}main{min-height:80vh;display:grid;place-items:center}.screen{width:100%;animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}.hide{display:none!important}
+.hero{text-align:center;padding:30px 12px}.seal{width:100px;height:100px;border:1px solid var(--gold);border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;color:var(--gold);font-size:48px;box-shadow:0 0 35px #e3bd7022}
+.kicker{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}h1{font-weight:normal;font-size:clamp(36px,8vw,58px);line-height:1.06;margin:13px 0}h1 span{display:block;color:var(--gold);font-size:.72em;margin-top:7px}
+p{line-height:1.65}.intro{max-width:490px;margin:20px auto 28px;color:#d1d8e1;font-size:17px}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#172033;border-radius:5px;padding:14px 22px;font:bold 12px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}.btn:hover{background:#f1d99e}.btn.ghost{background:transparent;color:var(--gold)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.panel{background:linear-gradient(145deg,#1e2e46,#152136);border:1px solid #e3bd7048;border-radius:12px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px #0004}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;font:11px Arial,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.keys{display:flex;gap:6px}.keydot{width:20px;height:20px;border:1px solid #68758a;border-radius:50%;display:grid;place-items:center;font:11px Arial,sans-serif}.keydot.done{background:var(--gold);color:#172033;border-color:var(--gold)}
+.bar{height:5px;background:#39465a;border-radius:8px;margin:12px 0 24px;overflow:hidden}.bar div{height:100%;width:0;background:var(--gold);transition:width .3s}
+.stage{text-align:center}.stage-icon{font-size:42px;margin:4px 0 8px}.stage h2{font-size:clamp(26px,6vw,36px);font-weight:normal;margin:8px 0}.stage .desc{color:#c6cfda;margin:8px auto 20px;max-width:520px}
+.gamebox{background:#111d2e;border:1px solid #40506a;border-radius:9px;padding:18px;margin:18px 0}.prompt{color:#f3e7ca;font-size:18px;line-height:1.5;text-align:center;margin:4px auto 18px;white-space:pre-line}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{background:#253751;color:white;border:1px solid #52617a;border-radius:8px;min-height:62px;padding:12px;font-size:17px}.choice:hover{border-color:var(--gold);background:#304461}.choice.correct{border-color:var(--green);background:#234333}.choice.wrong{border-color:var(--red);background:#482b35}
+.feedback{min-height:28px;text-align:center;color:var(--gold);font:14px Arial,sans-serif;margin:14px 0 2px}.center{text-align:center}.tiny{color:#aeb9c7;font:12px Arial,sans-serif;margin-top:12px}
+.sequence{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px 0}.tile{width:58px;height:58px;border-radius:12px;border:1px solid #68758a;background:#283a55;display:grid;place-items:center;font-size:28px}.tile.flash{background:#f0d99c;color:#1b2637;box-shadow:0 0 25px #e3bd7088}
+.memory-pad{display:grid;grid-template-columns:repeat(2, minmax(0,120px));justify-content:center;gap:12px}.pad{height:95px;border:2px solid #708099;border-radius:15px;font-size:34px;background:#263852;color:white}.pad:active,.pad.lit{background:#e3bd70;color:#172033;border-color:#fff}
+.gridmap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:0 auto}.cell{aspect-ratio:1;background:#263852;border:1px solid #63718a;border-radius:8px;font-size:25px;color:white}.cell.found{background:#3b503f;border-color:var(--green)}
+.rotate-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.rot{width:65px;height:65px;background:#283a55;border:1px solid #65758d;border-radius:9px;color:var(--gold);font-size:34px}
+.cipher{font-size:26px;letter-spacing:8px;text-align:center;color:var(--gold);margin:18px 0}.answer-input{width:100%;max-width:290px;background:#f5ecd9;color:#202b3b;border:0;border-radius:5px;padding:14px;font:20px Arial,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:3px}
+.timeline-title{text-align:center;margin-bottom:25px}.timeline{max-width:580px;margin:auto;padding-left:26px;position:relative}.timeline:before{content:"";position:absolute;left:7px;top:5px;bottom:10px;width:2px;background:linear-gradient(var(--gold),transparent)}
+.memory-card{position:relative;background:#1d2c42;border:1px solid #d8b66b55;border-radius:9px;padding:18px;margin-bottom:16px}.memory-card:before{content:"";position:absolute;left:-25px;top:22px;width:10px;height:10px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px var(--gold)}
+.memory-card small{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}.memory-card h3{font-weight:normal;font-size:22px;margin:8px 0}.memory-card p{color:#bdc7d3;margin:0 0 14px}
+.paper{background:var(--cream);color:#29271f;padding:30px 25px;border-radius:4px;box-shadow:0 15px 40px #0005}.paper .date{text-align:right;color:#756a55;font:12px Arial,sans-serif}.paper h2{text-align:center;font-weight:normal;color:#594c34;margin:25px 0}.paper .body{white-space:pre-wrap;line-height:1.85;font-size:18px;min-height:130px}.paper .sign{font-style:italic;margin-top:30px;font-size:19px}
+@media(max-width:420px){.choice-grid{grid-template-columns:1fr}.tile{width:48px;height:48px}.panel{padding:16px}.hud{font-size:10px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><span class="logo">✦ ARQUIVO RESERVADO</span><span>CAIO · Nº 001</span></header>
+<main>
+<section id="home" class="screen hero">
+ <div class="seal">✧</div><div class="kicker">Uma missão foi encontrada</div>
+ <h1>O Arquivo <span>Secreto de Caio</span></h1>
+ <p class="intro">Cinco chaves protegem um arquivo secreto. Explore, descubra pistas e resolva os desafios para abrir o que está guardado aqui.</p>
+ <button class="btn" onclick="begin()">Começar a aventura</button> <button id="direct" class="btn ghost hide" onclick="openLetter()">Abrir meu arquivo</button><div class="tiny">Não precisa correr. Cada pista tem seu tempo.</div>
+</section>
+<section id="game" class="screen panel hide">
+ <div class="hud"><span id="stageCount">CHAVE 1 DE 5</span><div class="keys" id="keyDots"><i class="keydot">1</i><i class="keydot">2</i><i class="keydot">3</i><i class="keydot">4</i><i class="keydot">5</i></div></div>
+ <div class="bar"><div id="barFill"></div></div>
+ <div class="stage"><div class="stage-icon" id="stageIcon">🔎</div><div class="kicker" id="stageType">Observação</div><h2 id="stageTitle"></h2><p class="desc" id="stageDesc"></p></div>
+ <div class="gamebox" id="gamebox"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="center"><button id="continue" class="btn hide" onclick="next()">Pegar a próxima chave</button></div>
+ <div class="center" style="margin-top:14px"><button class="btn ghost" onclick="clearInterval(memoryTimer);show('home')">Voltar ao menu</button></div>
+</section>
+<section id="unlocked" class="screen hero hide">
+ <div class="seal">✦</div><div class="kicker">Missão concluída</div><h1>As cinco chaves <span>foram encontradas</span></h1>
+ <p class="intro">Você conseguiu, Caio! O arquivo está aberto.</p>
+ <button class="btn" onclick="openLetter()">Abrir meu arquivo</button>
+</section>
+<section id="letterScreen" class="screen hide">
+ <article class="paper"><div class="body" id="letterBody"></div><div class="sign" id="letterSign"></div></article>
+ <div class="center" style="margin-top:18px"><button class="btn ghost" onclick="show('home')">Voltar ao menu</button></div>
+</section>
+</main></div>
+<script>
+// Cole aqui o texto da carta (use \n para pular linha).
+const carta={texto:"Querido Caio,\n\nVocê conseguiu! Descobriu o padrão, guardou os símbolos na memória, achou a chave no mapa, fez as engrenagens funcionarem e ainda decifrou o código. Que menino inteligente!\n\nTemos muito orgulho do jeito que você pensa, da sua curiosidade e da sua vontade de descobrir as coisas.\n\nFizemos este joguinho para mostrar, de um jeito diferente, o quanto amamos você. E é um amor enorme, maior do que qualquer desafio.\n\nCada carta que você já recebeu é única. Cada uma guarda um carinho e um pedacinho da nossa história. E daqui a um tempo vamos ler todas juntos, lembrando de cada momento.\n\nNunca se esqueça: você é muito especial e muito amado.",assinatura:"Com todo o nosso amor, Day e Gil ❤️"};
+let stage=0,completed=false,sequenceInput=[],sequence=[1,3,0],memoryStep=0,mapFound=0,rotations=[0,0,0];
+const $=id=>document.getElementById(id);
+function show(id){["home","game","unlocked","letterScreen"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function begin(){stage=0;show("game");renderStage();}
+const stages=[
+ {icon:"🧩",type:"Olhos atentos",title:"O padrão misterioso",desc:"O guardião deixou uma sequência. Descubra qual peça está faltando."},
+ {icon:"✨",type:"Memória",title:"Luzes na escuridão",desc:"Observe a sequência de luzes e repita na mesma ordem."},
+ {icon:"🗝️",type:"Exploração",title:"Encontre a chave",desc:"Use as pistas para descobrir o único lugar onde a chave pode estar."},
+ {icon:"⚙️",type:"Raciocínio",title:"A máquina antiga",desc:"As engrenagens estão ligadas. Planeje antes de girar."},
+ {icon:"🔐",type:"Código secreto",title:"A última fechadura",desc:"Cada letra foi trocada pela próxima no alfabeto. Descubra a palavra original."}
+];
+function updateHud(){$("stageCount").textContent=`CHAVE ${stage+1} DE 5`;[...$("keyDots").children].forEach((e,i)=>e.classList.toggle("done",i<stage));$("barFill").style.width=`${stage/5*100}%`;}
+function renderStage(){updateHud();let s=stages[stage];$("stageIcon").textContent=s.icon;$("stageType").textContent=s.type;$("stageTitle").textContent=s.title;$("stageDesc").textContent=s.desc;$("feedback").textContent="";$("continue").classList.add("hide");let box=$("gamebox");box.innerHTML="";
+ if(stage===0)patternGame(box);if(stage===1)memoryGame(box);if(stage===2)mapGame(box);if(stage===3)machineGame(box);if(stage===4)cipherGame(box);
+}
+function win(msg="Muito bem! Você conquistou uma chave."){$("continue").textContent=stage===4?"Abrir o arquivo":"Pegar a próxima chave";$("feedback").textContent="✦ "+msg;$("continue").classList.remove("hide");[...$("gamebox").querySelectorAll("button,input")].forEach(e=>e.disabled=true);}
+function button(label,fn){let b=document.createElement("button");b.className="choice";b.textContent=label;b.onclick=fn;return b;}
+function patternGame(box){
+ box.innerHTML='<div class="prompt">Que número vem depois?</div><div class="sequence">'+["2","4","8","14","22","?"].map(v=>`<div class="tile">${v}</div>`).join("")+'</div><div class="choice-grid" id="choices"></div>';
+ ["28","30","32","44"].forEach(v=>{let b=button(v,()=>{if(v==="32"){b.classList.add("correct");win("Você descobriu o padrão!");}else{b.classList.add("wrong");$("feedback").textContent="Ainda não. Veja quanto cresce de um número para o outro.";setTimeout(()=>b.classList.remove("wrong"),450);}});$("choices").appendChild(b);});
+}
+let memoryTimer,watching=false;
+function memoryGame(box){
+ box.innerHTML='<div class="prompt">Um símbolo aparece de cada vez. Depois, toque neles na mesma ordem.</div><div class="sequence"><div class="tile" id="seqTile"></div></div><div class="memory-pad" id="pad"></div><div class="tiny center" id="memoryStatus"></div><div class="center" style="margin-top:12px"><button class="btn ghost" id="replay">Ver de novo</button></div>';
+ const icons=["●","◆","★","✚"];sequence=[2,0,3,1,2];
+ icons.forEach((ic,i)=>{let b=document.createElement("button");b.className="pad";b.textContent=ic;b.onclick=()=>memoryTap(i);$("pad").appendChild(b);});
+ const play=()=>{clearInterval(memoryTimer);watching=true;memoryStep=0;$("replay").disabled=true;const t=$("seqTile");t.textContent="";t.classList.remove("flash");let i=0;$("memoryStatus").textContent="Observe...";
+  memoryTimer=setInterval(()=>{if(t.classList.contains("flash")){t.classList.remove("flash");t.textContent="";i++;}else if(i<sequence.length){t.textContent=icons[sequence[i]];t.classList.add("flash");}else{clearInterval(memoryTimer);watching=false;$("replay").disabled=false;$("memoryStatus").textContent="Sua vez!";}},450);};
+ $("replay").onclick=play;play();
+}
+function memoryTap(n){if(stage!==1||watching||!$("continue").classList.contains("hide"))return;let p=$("pad").children[n];p.classList.add("lit");setTimeout(()=>p.classList.remove("lit"),180);
+ if(n===sequence[memoryStep]){memoryStep++;$("memoryStatus").textContent=memoryStep+" de "+sequence.length;if(memoryStep===sequence.length)win("Memória afiada! A segunda chave é sua.");}else{memoryStep=0;$("memoryStatus").textContent="Quase! Comece do primeiro, ou toque em Ver de novo.";}}
+function mapGame(box){
+ box.innerHTML='<div class="prompt">1. A chave não está na borda do mapa.\n2. Ela está na mesma coluna da árvore 🌳.\n3. Ela não está logo à esquerda da água 🌊.</div><div class="gridmap" id="map"></div><div class="tiny center" id="mapStatus">Pense antes de tocar.</div>';
+ for(let i=0;i<16;i++){let b=document.createElement("button");b.className="cell";b.setAttribute("aria-label",`Linha ${Math.floor(i/4)+1}, coluna ${i%4+1}`);
+  if(i===2||i===7){b.textContent=i===2?"🌳":"🌊";b.disabled=true;}
+  b.onclick=()=>{b.disabled=true;if(i===10){b.textContent="🗝️";b.classList.add("found");$("mapStatus").textContent="Você encontrou a chave!";win("Olhos de investigador!");}else{b.textContent="✕";$("mapStatus").textContent="Aqui não. Leia as três pistas outra vez.";}};$("map").appendChild(b);}
+}
+function machineGame(box){
+ box.innerHTML='<div class="prompt">A 1ª engrenagem gira também a 2ª.\nA 2ª gira também a 3ª.\nA 3ª gira sozinha.\nDeixe todas as setas para cima.</div><div class="rotate-row" id="gears"></div><div class="center" style="margin-top:15px"><button class="btn ghost" id="resetGears">Recomeçar</button></div>';
+ const paint=()=>[...$("gears").children].forEach((b,i)=>b.textContent="↑→↓←"[rotations[i]]);
+ rotations=[3,2,1];
+ rotations.forEach((r,i)=>{let b=document.createElement("button");b.className="rot";b.setAttribute("aria-label",`Engrenagem ${i+1}`);b.onclick=()=>{rotations[i]=(rotations[i]+1)%4;if(i<2)rotations[i+1]=(rotations[i+1]+1)%4;paint();if(rotations.every(x=>x===0))win("A máquina voltou a funcionar!");};$("gears").appendChild(b);});
+ $("resetGears").onclick=()=>{rotations=[3,2,1];paint();};paint();
+}
+function cipherGame(box){
+ box.innerHTML='<div class="prompt">No alfabeto secreto, cada letra virou a próxima letra. Para desfazer o código, volte uma letra.</div><div class="cipher">DBJP</div><div class="center"><input id="cipherInput" class="answer-input" maxlength="4" placeholder="????" aria-label="Digite a palavra"></div><div class="center" style="margin-top:15px"><button class="btn" id="checkCipher">Desvendar código</button></div><div class="tiny center">Exemplo: B vira A. C vira B.</div>';
+ $("checkCipher").onclick=()=>{let v=$("cipherInput").value.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(v==="CAIO")win("Código decifrado! O arquivo está quase aberto.");else $("feedback").textContent="Essa não é a palavra. Lembre-se: volte uma letra em cada posição.";};
+ $("cipherInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("checkCipher").click();});
+}
+function next(){stage++;if(stage===5){completed=true;try{localStorage.setItem("arquivoCaio","1")}catch(e){}$("direct").classList.remove("hide");show("unlocked");return;}renderStage();}
+function openLetter(){if(!completed)return;$("letterBody").textContent=carta.texto;$("letterSign").textContent=carta.assinatura;show("letterScreen");}
+try{if(localStorage.getItem("arquivoCaio")==="1"){completed=true;$("direct").classList.remove("hide");}}catch(e){}
+</script></body></html>
